@@ -1,0 +1,151 @@
+#list li{
+    width: 100%;
+    text-align: right;
+}
+@font-face {
+    font-family: vazir;
+    src: url(../../assets/font/Vazirmatn-Black.ttf);
+}
+body{
+    font-family: "vazir" , sans-serif;
+    
+}
+
+
+
+/* Flip Card */
+
+.flip-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.flip-inner {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.8s ease;
+}
+
+/* Laptop Hover */
+
+@media (hover: hover) {
+    .flip-card:hover .flip-inner {
+        transform: rotateY(180deg);
+    }
+}
+
+/* Mobile Touch */
+
+.flip-card.active .flip-inner {
+    transform: rotateY(180deg);
+}
+
+/* Front & Back */
+
+.flip-face {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.flip-front {
+    transform: rotateY(0deg);
+}
+
+.flip-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Back Background Image */
+
+.flip-back {
+    transform: rotateY(180deg);
+    background: transparent;
+}
+
+.flip-back > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Back Content */
+
+.back-content {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    text-align: center;
+    color: white;
+}
+
+/* Laptop Size */
+
+@media (min-width: 1024px) {
+    .flip-card {
+        aspect-ratio: 1.35 / 1;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .flip-inner {
+        transition: none;
+    }
+}
+
+      
+.mySwiper {
+  width: 100%;
+  height: 200px;        
+  background: #fff;
+  padding: 10px 0;
+}
+
+.mySwiper .swiper-slide {
+  width: auto !important; 
+  height: 200px;           
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.mySwiper .swiper-slide img {
+  height: 200px;       
+  width: auto;
+  max-width: 300px;       
+  object-fit: contain;
+}
+   
+
+     
+    
+     
+
+ 
+    
